@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neogentive - Modern Solutions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1a202c',
+                        secondary: '#2d3748',
+                        accent: '#4fd1c5',
+                        text: '#a0aec0',
+                        light: '#ffffff',
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-gradient {
+            background-image: linear-gradient(to right, #1a202c, #2d3748);
+        }
+        .text-accent-gradient {
+            background: linear-gradient(90deg, #4fd1c5, #81e6d9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            background-color: #2d3748;
+            border: 1px solid #4a5568;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+        /* Glassy Nav Effect */
+        .glassy-nav {
+            background-color: rgba(26, 32, 44, 0.7);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* --- New Logo Wave Section Styles --- */
+        .logo-banner-container {
+            position: relative;
+            width: 100vw;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .logo-banner {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            background-color: white;
+            height: 60px; /* Increased height for prominent ribbons */
+            width: 150%;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        .banner-1 {
+            transform: rotate(-6deg); /* Symmetrical rotation */
+        }
+        .banner-2 {
+            transform: rotate(6deg); /* Symmetrical rotation */
+        }
+        .logo-strip {
+            display: flex;
+            flex-shrink: 0;
+            align-items: center;
+            white-space: nowrap;
+            width: 100%;
+            justify-content: space-around; /* Even spacing */
+        }
+        .logo-strip img {
+            height: 40px; /* Adjusted height for consistent logo size */
+            width: auto;
+            margin: 0 20px; /* Consistent spacing */
+            filter: grayscale(0);
+            opacity: 1;
+            transition: all 0.3s ease;
+        }
+        .logo-strip img:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @keyframes scroll-right {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        .banner-1 .logo-strip {
+            animation: scroll-left 30s linear infinite;
+        }
+        .banner-2 .logo-strip {
+            animation: scroll-right 30s linear infinite;
+        }
+    </style>
+</head>
+<body class="bg-primary text-text">
+
+    <!-- Navbar -->
+    <header id="navbar" class="py-4 md:py-6 sticky top-0 bg-primary z-50 transition-all duration-300 ease-in-out">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-accent">Neogentive</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#solutions" class="text-light hover:text-accent transition-colors">Solutions</a>
+                <a href="#services" class="text-light hover:text-accent transition-colors">Services</a>
+                <a href="#about" class="text-light hover:text-accent transition-colors">About Us</a>
+                <a href="#contact" class="text-light hover:text-accent transition-colors">Contact</a>
+            </nav>
+            <button class="md:hidden text-white focus:outline-none" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary w-full transition-all duration-300 ease-in-out">
+            <nav class="flex flex-col items-center space-y-4 py-4">
+                <a href="#solutions" class="text-light hover:text-accent transition-colors">Solutions</a>
+                <a href="#services" class="text-light hover:text-accent transition-colors">Services</a>
+                <a href="#about" class="text-light hover:text-accent transition-colors">About Us</a>
+                <a href="#contact" class="text-light hover:text-accent transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-gradient text-center py-20 md:py-32 px-4">
+            <div class="container mx-auto">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-light leading-tight">
+                    We build hands-off growth
+                </h1>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+                    <span id="typing-text" class="text-accent-gradient"></span>
+                </h1>
+                <p class="mt-4 md:mt-6 text-lg sm:text-xl text-text max-w-2xl mx-auto">
+                    We deliver cutting-edge digital solutions to help your business thrive in the modern world.
+                </p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <a href="#services" class="bg-accent text-primary font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition-colors">
+                        Explore Services
+                    </a>
+                    <a href="#contact" class="bg-transparent text-light border border-accent font-semibold py-3 px-8 rounded-full hover:bg-accent hover:text-primary transition-colors">
+                        Get a Quote
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logo Wave Section -->
+        <section class="py-16">
+            <div class="logo-banner-container">
+                <div class="logo-banner banner-1">
+                    <div class="logo-strip">
+                        <img src="https://framerusercontent.com/images/4VwT0rYyXqV2tO7RjH0Nf7vS24.png" alt="ClickUp">
+                        <img src="https://framerusercontent.com/images/JvQjO2IFgow3yWlpg75GiMwEdk0.png" alt="Perplexity">
+                        <img src="https://framerusercontent.com/images/fD14Qp0qG42lK3H0T37u36V9iE.png" alt="OpenAI">
+                        <img src="https://framerusercontent.com/images/TxZgRyEuUUYbnC3UcJ7T9C1tmb0.png" alt="Make">
+                        <img src="https://framerusercontent.com/images/s0WpXv9j5Z3Z5iR2Y2H2o3X6iC.png" alt="Airtable">
+                        <img src="https://framerusercontent.com/images/xH14Qp0qG42lK3H0T37u36V9iE.png" alt="Docusign">
+                        <img src="https://framerusercontent.com/images/4VwT0rYyXqV2tO7RjH0Nf7vS24.png" alt="ClickUp">
+                        <img src="https://framerusercontent.com/images/JvQjO2IFgow3yWlpg75GiMwEdk0.png" alt="Perplexity">
+                        <img src="https://framerusercontent.com/images/fD14Qp0qG42lK3H0T37u36V9iE.png" alt="OpenAI">
+                        <img src="https://framerusercontent.com/images/TxZgRyEuUUYbnC3UcJ7T9C1tmb0.png" alt="Make">
+                        <img src="https://framerusercontent.com/images/s0WpXv9j5Z3Z5iR2Y2H2o3X6iC.png" alt="Airtable">
+                        <img src="https://framerusercontent.com/images/xH14Qp0qG42lK3H0T37u36V9iE.png" alt="Docusign">
+                    </div>
+                </div>
+                <div class="logo-banner banner-2">
+                    <div class="logo-strip">
+                        <img src="https://framerusercontent.com/images/JvQjO2IFgow3yWlpg75GiMwEdk0.png" alt="Perplexity">
+                        <img src="https://framerusercontent.com/images/6RI5cikxdsL4BzsBX5ZoY7KQBqM.png" alt="Typeform">
+                        <img src="https://framerusercontent.com/images/TxZgRyEuUUYbnC3UcJ7T9C1tmb0.png" alt="Make">
+                        <img src="https://framerusercontent.com/images/s0WpXv9j5Z3Z5iR2Y2H2o3X6iC.png" alt="Airtable">
+                        <img src="https://framerusercontent.com/images/xH14Qp0qG42lK3H0T37u36V9iE.png" alt="Docusign">
+                        <img src="https://framerusercontent.com/images/fD14Qp0qG42lK3H0T37u36V9iE.png" alt="OpenAI">
+                        <img src="https://framerusercontent.com/images/JvQjO2IFgow3yWlpg75GiMwEdk0.png" alt="Perplexity">
+                        <img src="https://framerusercontent.com/images/6RI5cikxdsL4BzsBX5ZoY7KQBqM.png" alt="Typeform">
+                        <img src="https://framerusercontent.com/images/TxZgRyEuUUYbnC3UcJ7T9C1tmb0.png" alt="Make">
+                        <img src="https://framerusercontent.com/images/s0WpXv9j5Z3Z5iR2Y2H2o3X6iC.png" alt="Airtable">
+                        <img src="https://framerusercontent.com/images/xH14Qp0qG42lK3H0T37u36V9iE.png" alt="Docusign">
+                        <img src="https://framerusercontent.com/images/fD14Qp0qG42lK3H0T37u36V9iE.png" alt="OpenAI">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section -->
+        <section id="solutions" class="py-16 md:py-24 px-4">
+            <div class="container mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">Our Solutions</h2>
+                <p class="text-lg text-text max-w-3xl mx-auto">
+                    We provide a comprehensive suite of digital solutions tailored to your business needs, from enterprise software to mobile applications.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                    <!-- Solution 1 -->
+                    <div class="card p-6 md:p-8 rounded-xl shadow-lg">
+                        <div class="text-accent text-3xl mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L12 19.25L14.25 17M12 4v15m7-10H5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-light mb-2">Web Development</h3>
+                        <p class="text-text">
+                            Building responsive and high-performance websites and web applications for a seamless user experience.
+                        </p>
+                    </div>
+                    <!-- Solution 2 -->
+                    <div class="card p-6 md:p-8 rounded-xl shadow-lg">
+                        <div class="text-accent text-3xl mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18.25L12 5m-7 10h14m-12 5h10m-8-12h6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-light mb-2">Mobile Apps</h3>
+                        <p class="text-text">
+                            Developing native and cross-platform mobile applications for iOS and Android, focusing on user-centric design.
+                        </p>
+                    </div>
+                    <!-- Solution 3 -->
+                    <div class="card p-6 md:p-8 rounded-xl shadow-lg">
+                        <div class="text-accent text-3xl mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.25L12 18.75m-6-6h12"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-light mb-2">Cloud Services</h3>
+                        <p class="text-text">
+                            Secure and scalable cloud infrastructure and services to power your applications and data.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business-Wide Automations Section -->
+        <section id="automations" class="py-16 md:py-24 px-4 bg-primary">
+            <div class="container mx-auto">
+                <div class="bg-secondary p-8 rounded-2xl shadow-xl flex flex-col lg:flex-row items-center space-y-8 lg:space-y-0 lg:space-x-12">
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">Business-Wide Automations</h2>
+                        <p class="text-lg text-text">
+                            Our team will pinpoint and streamline SOPs across your entire business. Creating a hands-off environment and saving you hours*. Allowing you to do what you do best and grow.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                            <!-- Automation 1 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16h6M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light font-semibold">AI Chatbot</span>
+                            </div>
+                            <!-- Automation 2 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-9 9v2"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Email Marketing</span>
+                            </div>
+                            <!-- Automation 3 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Custom CRM</span>
+                            </div>
+                            <!-- Automation 4 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 1.343-3 3v2h6v-2c0-1.657-1.343-3-3-3zM21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14c1.105 0 2 .895 2 2v3h-4v-3c0-1.105.895-2 2-2z"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Finance</span>
+                            </div>
+                            <!-- Automation 5 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Data Analysis</span>
+                            </div>
+                            <!-- Automation 6 -->
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-2 4h-4m2-4v8m-4 0h4"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Task Management</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <img src="https://placehold.co/600x400/2d3748/a0aec0?text=Dashboard+Image" alt="Dashboard showing business data and analytics" class="rounded-xl shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-16 md:py-24 px-4 bg-primary">
+            <div class="container mx-auto flex flex-col lg:flex-row items-center space-y-8 lg:space-y-0 lg:space-x-12">
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">About Us</h2>
+                    <p class="text-lg text-text">
+                        Neogentive is a team of passionate innovators dedicated to creating digital experiences that drive growth and solve complex challenges. We believe in a collaborative approach, working closely with our clients to turn their vision into reality. Our expertise spans across various industries, enabling us to deliver bespoke solutions that meet unique business needs.
+                    </p>
+                </div>
+                <div class="lg:w-1/2">
+                    <img src="https://placehold.co/600x400/2d3748/a0aec0?text=Innovation+Image" alt="Innovation and growth" class="rounded-xl shadow-lg w-full">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24 px-4">
+            <div class="container mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">Get in Touch</h2>
+                <p class="text-lg text-text max-w-2xl mx-auto">
+                    Ready to start your next project? Contact us today to discuss your ideas and discover how we can help.
+                </p>
+                <form class="mt-8 max-w-xl mx-auto space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full bg-secondary text-light p-4 rounded-lg border border-gray-700 focus:ring-2 focus:ring-accent focus:border-accent">
+                    <input type="email" placeholder="Your Email" class="w-full bg-secondary text-light p-4 rounded-lg border border-gray-700 focus:ring-2 focus:ring-accent focus:border-accent">
+                    <textarea placeholder="Your Message" rows="5" class="w-full bg-secondary text-light p-4 rounded-lg border border-gray-700 focus:ring-2 focus:ring-accent focus:border-accent"></textarea>
+                    <button type="submit" class="w-full bg-accent text-primary font-semibold py-4 rounded-lg shadow-lg hover:bg-opacity-90 transition-colors">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary py-8 px-4 text-center">
+        <div class="container mx-auto text-text">
+            <p>&copy; 2024 Neogentive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // This script duplicates the logos to create a seamless loop.
+        document.addEventListener('DOMContentLoaded', () => {
+            const logoStrips = document.querySelectorAll('.logo-strip');
+            logoStrips.forEach(strip => {
+                const originalContent = strip.innerHTML;
+                strip.innerHTML += originalContent;
+            });
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Typing animation script
+        const textElement = document.getElementById('typing-text');
+        const words = ["system for ecommerce", "system for sales,"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) {
+                textElement.textContent = currentWord.substring(0, charIndex--);
+            } else {
+                textElement.textContent = currentWord.substring(0, charIndex++);
+            }
+
+            let typingSpeed = isDeleting ? 75 : 150;
+
+            if (!isDeleting && charIndex === currentWord.length + 1) {
+                typingSpeed = 1500;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typingSpeed = 500;
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+
+        // Add glassy nav effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glassy-nav');
+            } else {
+                navbar.classList.remove('glassy-nav');
+            }
+        });
+
+        // Start the typing animation on window load
+        window.onload = function() {
+            type();
+        };
+    </script>
+</body>
+</html>

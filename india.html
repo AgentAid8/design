@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neogentive - India Heritage Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1a202c',
+                        secondary: '#2d3748',
+                        accent: '#4fd1c5',
+                        text: '#a0aec0',
+                        light: '#ffffff',
+                        saffron: '#FF9933',
+                        white: '#FFFFFF',
+                        green: '#138808',
+                        orange: '#FF6600',
+                        indigo: '#000080'
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* India-themed animated background */
+        .india-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #FF9933 0%, #FFFFFF 33%, #138808 66%, #FF9933 100%);
+            background-size: 400% 400%;
+            animation: indianFlag 20s ease-in-out infinite;
+        }
+        
+        @keyframes indianFlag {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        /* Mandala patterns */
+        .mandala {
+            position: absolute;
+            opacity: 0.1;
+            animation: rotate 60s linear infinite;
+        }
+        
+        .mandala:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 200px;
+            height: 200px;
+            animation-duration: 45s;
+        }
+        
+        .mandala:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            width: 150px;
+            height: 150px;
+            animation-duration: 35s;
+            animation-direction: reverse;
+        }
+        
+        .mandala:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 180px;
+            height: 180px;
+            animation-duration: 50s;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Paisley floating elements */
+        .paisley {
+            position: absolute;
+            opacity: 0.15;
+            animation: float 25s ease-in-out infinite;
+        }
+        
+        .paisley:nth-child(1) {
+            top: 25%;
+            left: 70%;
+            animation-delay: -5s;
+        }
+        
+        .paisley:nth-child(2) {
+            top: 70%;
+            left: 60%;
+            animation-delay: -15s;
+        }
+        
+        .paisley:nth-child(3) {
+            top: 45%;
+            right: 25%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(-10px) rotate(240deg); }
+        }
+        
+        /* Lotus petals */
+        .lotus-petal {
+            position: absolute;
+            width: 40px;
+            height: 80px;
+            background: linear-gradient(45deg, rgba(255, 105, 180, 0.2), rgba(255, 20, 147, 0.1));
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: petalFloat 15s ease-in-out infinite;
+        }
+        
+        .lotus-petal:nth-child(1) { top: 15%; left: 85%; animation-delay: 0s; }
+        .lotus-petal:nth-child(2) { top: 35%; left: 5%; animation-delay: -3s; }
+        .lotus-petal:nth-child(3) { top: 75%; right: 10%; animation-delay: -7s; }
+        .lotus-petal:nth-child(4) { bottom: 25%; left: 75%; animation-delay: -10s; }
+        
+        @keyframes petalFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg) scale(1); }
+            25% { transform: translateY(-15px) rotate(90deg) scale(1.1); }
+            50% { transform: translateY(-25px) rotate(180deg) scale(0.9); }
+            75% { transform: translateY(-10px) rotate(270deg) scale(1.05); }
+        }
+        
+        /* Om symbol */
+        .om-symbol {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 150px;
+            color: rgba(255, 153, 51, 0.08);
+            animation: omPulse 8s ease-in-out infinite;
+            z-index: -1;
+        }
+        
+        @keyframes omPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.08; }
+            50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.15; }
+        }
+        
+        /* Decorative border patterns */
+        .border-pattern {
+            position: fixed;
+            width: 100%;
+            height: 20px;
+            background: repeating-linear-gradient(
+                90deg,
+                #FF9933 0px,
+                #FF9933 10px,
+                #FFFFFF 10px,
+                #FFFFFF 20px,
+                #138808 20px,
+                #138808 30px
+            );
+            z-index: 1000;
+        }
+        
+        .border-pattern.top {
+            top: 0;
+            animation: borderMove 10s linear infinite;
+        }
+        
+        .border-pattern.bottom {
+            bottom: 0;
+            animation: borderMove 10s linear infinite reverse;
+        }
+        
+        @keyframes borderMove {
+            0% { background-position: 0px 0px; }
+            100% { background-position: 30px 0px; }
+        }
+        
+        /* Hero gradient with Indian influence */
+        .hero-gradient {
+            background: linear-gradient(135deg, 
+                rgba(255, 153, 51, 0.9) 0%,
+                rgba(26, 32, 44, 0.95) 30%,
+                rgba(45, 55, 72, 0.9) 70%,
+                rgba(19, 136, 8, 0.8) 100%);
+            position: relative;
+        }
+        
+        /* Enhanced card effects with Indian colors */
+        .card {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+            background: linear-gradient(135deg, rgba(45, 55, 72, 0.9), rgba(26, 32, 44, 0.95));
+            border: 1px solid rgba(255, 153, 51, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 153, 51, 0.1), 
+                transparent);
+            transition: left 0.5s;
+        }
+        
+        .card:hover::before {
+            left: 100%;
+        }
+        
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(255, 153, 51, 0.2);
+        }
+        
+        /* Glassy nav with Indian touch */
+        .glassy-nav {
+            background: linear-gradient(135deg, 
+                rgba(255, 153, 51, 0.1), 
+                rgba(26, 32, 44, 0.8));
+            backdrop-filter: blur(15px);
+            box-shadow: 0 4px 6px rgba(255, 153, 51, 0.1);
+            border-bottom: 1px solid rgba(255, 153, 51, 0.2);
+        }
+        
+        .text-accent-gradient {
+            background: linear-gradient(90deg, #FF9933, #4fd1c5, #138808);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Enhanced logo wave with Indian colors */
+        .logo-banner {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.95), 
+                rgba(255, 153, 51, 0.1));
+            box-shadow: 0 4px 15px rgba(255, 153, 51, 0.3);
+        }
+        
+        /* Diwali sparkles */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #FFD700;
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        
+        .sparkle:nth-child(1) { top: 20%; left: 30%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 40%; right: 20%; animation-delay: -1s; }
+        .sparkle:nth-child(3) { bottom: 30%; left: 60%; animation-delay: -2s; }
+        .sparkle:nth-child(4) { top: 60%; left: 15%; animation-delay: -1.5s; }
+        .sparkle:nth-child(5) { bottom: 60%; right: 40%; animation-delay: -0.5s; }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-primary text-text">
+    
+    <!-- India-themed animated background -->
+    <div class="india-bg"></div>
+    
+    <!-- Decorative border patterns -->
+    <div class="border-pattern top"></div>
+    <div class="border-pattern bottom"></div>
+    
+    <!-- Mandala patterns -->
+    <div class="mandala">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="mandalaPattern1" patternUnits="userSpaceOnUse" width="40" height="40">
+                    <circle cx="20" cy="20" r="15" fill="none" stroke="#FF9933" stroke-width="2"/>
+                    <circle cx="20" cy="20" r="8" fill="none" stroke="#138808" stroke-width="1.5"/>
+                    <circle cx="20" cy="20" r="3" fill="#FF9933"/>
+                </pattern>
+            </defs>
+            <circle cx="100" cy="100" r="95" fill="url(#mandalaPattern1)"/>
+        </svg>
+    </div>
+    
+    <div class="mandala">
+        <svg viewBox="0 0 150 150" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="mandalaPattern2" patternUnits="userSpaceOnUse" width="30" height="30">
+                    <path d="M15,5 L25,15 L15,25 L5,15 Z" fill="none" stroke="#138808" stroke-width="1.5"/>
+                    <circle cx="15" cy="15" r="5" fill="none" stroke="#FF9933" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <circle cx="75" cy="75" r="70" fill="url(#mandalaPattern2)"/>
+        </svg>
+    </div>
+    
+    <div class="mandala">
+        <svg viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <pattern id="mandalaPattern3" patternUnits="userSpaceOnUse" width="36" height="36">
+                    <polygon points="18,6 30,18 18,30 6,18" fill="none" stroke="#FF9933" stroke-width="1.5"/>
+                    <circle cx="18" cy="18" r="6" fill="none" stroke="#138808" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <circle cx="90" cy="90" r="85" fill="url(#mandalaPattern3)"/>
+        </svg>
+    </div>
+    
+    <!-- Paisley patterns -->
+    <div class="paisley">
+        <svg width="60" height="100" viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30,10 Q50,30 45,60 Q40,80 20,85 Q10,87 8,75 Q6,60 15,45 Q25,25 30,10 Z" 
+                  fill="none" stroke="#FF9933" stroke-width="2"/>
+            <path d="M25,25 Q35,35 30,50 Q25,60 15,55 Q10,50 15,40 Q20,30 25,25 Z" 
+                  fill="none" stroke="#138808" stroke-width="1.5"/>
+        </svg>
+    </div>
+    
+    <div class="paisley">
+        <svg width="50" height="80" viewBox="0 0 50 80" xmlns="http://www.w3.org/2000/svg">
+            <path d="M25,8 Q40,25 35,50 Q32,65 18,68 Q8,70 6,60 Q4,48 12,36 Q20,20 25,8 Z" 
+                  fill="none" stroke="#138808" stroke-width="2"/>
+            <path d="M20,20 Q28,28 25,40 Q22,48 14,45 Q10,42 12,35 Q16,25 20,20 Z" 
+                  fill="none" stroke="#FF9933" stroke-width="1.5"/>
+        </svg>
+    </div>
+    
+    <div class="paisley">
+        <svg width="55" height="90" viewBox="0 0 55 90" xmlns="http://www.w3.org/2000/svg">
+            <path d="M27,9 Q45,27 40,55 Q37,72 20,75 Q9,77 7,65 Q5,52 14,38 Q23,22 27,9 Z" 
+                  fill="none" stroke="#FF9933" stroke-width="2"/>
+            <path d="M22,22 Q30,30 27,42 Q24,50 16,47 Q11,44 13,37 Q17,27 22,22 Z" 
+                  fill="none" stroke="#138808" stroke-width="1.5"/>
+        </svg>
+    </div>
+    
+    <!-- Lotus petals -->
+    <div class="lotus-petal"></div>
+    <div class="lotus-petal"></div>
+    <div class="lotus-petal"></div>
+    <div class="lotus-petal"></div>
+    
+    <!-- Om symbol -->
+    <div class="om-symbol">ॐ</div>
+    
+    <!-- Diwali sparkles -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <!-- Navbar -->
+    <header id="navbar" class="py-4 md:py-6 sticky top-0 bg-primary z-50 transition-all duration-300 ease-in-out">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-accent">Neogentive</a>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#solutions" class="text-light hover:text-accent transition-colors">Solutions</a>
+                <a href="#services" class="text-light hover:text-accent transition-colors">Services</a>
+                <a href="#about" class="text-light hover:text-accent transition-colors">About Us</a>
+                <a href="#contact" class="text-light hover:text-accent transition-colors">Contact</a>
+            </nav>
+            <button class="md:hidden text-white focus:outline-none" onclick="toggleMenu()">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
+                </svg>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-secondary w-full transition-all duration-300 ease-in-out">
+            <nav class="flex flex-col items-center space-y-4 py-4">
+                <a href="#solutions" class="text-light hover:text-accent transition-colors">Solutions</a>
+                <a href="#services" class="text-light hover:text-accent transition-colors">Services</a>
+                <a href="#about" class="text-light hover:text-accent transition-colors">About Us</a>
+                <a href="#contact" class="text-light hover:text-accent transition-colors">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-gradient text-center py-20 md:py-32 px-4">
+            <div class="container mx-auto">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold text-light leading-tight">
+                    We build hands-off growth
+                </h1>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold leading-tight">
+                    <span id="typing-text" class="text-accent-gradient"></span>
+                </h1>
+                <p class="mt-4 md:mt-6 text-lg sm:text-xl text-text max-w-2xl mx-auto">
+                    Celebrating India's rich heritage while delivering cutting-edge digital solutions to help your business thrive in the modern world.
+                </p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <a href="#services" class="bg-accent text-primary font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-opacity-90 transition-colors">
+                        Explore Services
+                    </a>
+                    <a href="#contact" class="bg-transparent text-light border border-accent font-semibold py-3 px-8 rounded-full hover:bg-accent hover:text-primary transition-colors">
+                        Get a Quote
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logo Wave Section with Indian Touch -->
+        <section class="py-16">
+            <div class="logo-banner-container">
+                <div class="logo-banner banner-1">
+                    <div class="logo-strip">
+                        <span style="font-size: 2rem; color: #FF9933;">🕉️</span>
+                        <img src="https://framerusercontent.com/images/4VwT0rYyXqV2tO7RjH0Nf7vS24.png" alt="ClickUp">
+                        <span style="font-size: 2rem; color: #138808;">🪔</span>
+                        <img src="https://framerusercontent.com/images/JvQjO2IFgow3yWlpg75GiMwEdk0.png" alt="Perplexity">
+                        <span style="font-size: 2rem; color: #FF9933;">🌺</span>
+                        <img src="https://framerusercontent.com/images/fD14Qp0qG42lK3H0T37u36V9iE.png" alt="OpenAI">
+                        <span style="font-size: 2rem; color: #138808;">🪬</span>
+                        <img src="https://framerusercontent.com/images/TxZgRyEuUUYbnC3UcJ7T9C1tmb0.png" alt="Make">
+                        <span style="font-size: 2rem; color: #FF9933;">🕉️</span>
+                        <img src="https://framerusercontent.com/images/s0WpXv9j5Z3Z5iR2Y2H2o3X6iC.png" alt="Airtable">
+                        <span style="font-size: 2rem; color: #138808;">🪔</span>
+                        <img src="https://framerusercontent.com/images/xH14Qp0qG42lK3H0T37u36V9iE.png" alt="Docusign">
+                    </div>
+                </div>
+                <div class="logo-banner banner-2">
+                    <div class="logo-strip">
+                        <span style="font-size: 2rem; color: #138808;">🌺</span>
+                        <img src="https://framerusercontent.com/images/JvQjO2IFgow3yWlpg75GiMwEdk0.png" alt="Perplexity">
+                        <span style="font-size: 2rem; color: #FF9933;">🪬</span>
+                        <img src="https://framerusercontent.com/images/6RI5cikxdsL4BzsBX5ZoY7KQBqM.png" alt="Typeform">
+                        <span style="font-size: 2rem; color: #138808;">🕉️</span>
+                        <img src="https://framerusercontent.com/images/TxZgRyEuUUYbnC3UcJ7T9C1tmb0.png" alt="Make">
+                        <span style="font-size: 2rem; color: #FF9933;">🪔</span>
+                        <img src="https://framerusercontent.com/images/s0WpXv9j5Z3Z5iR2Y2H2o3X6iC.png" alt="Airtable">
+                        <span style="font-size: 2rem; color: #138808;">🌺</span>
+                        <img src="https://framerusercontent.com/images/xH14Qp0qG42lK3H0T37u36V9iE.png" alt="Docusign">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solutions Section -->
+        <section id="solutions" class="py-16 md:py-24 px-4">
+            <div class="container mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">Our Solutions</h2>
+                <p class="text-lg text-text max-w-3xl mx-auto">
+                    Inspired by India's innovation spirit, we provide comprehensive digital solutions tailored to your business needs, from enterprise software to mobile applications.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mt-12">
+                    <!-- Solution 1 -->
+                    <div class="card p-6 md:p-8 rounded-xl shadow-lg">
+                        <div class="text-accent text-3xl mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L12 19.25L14.25 17M12 4v15m7-10H5"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-light mb-2">Web Development</h3>
+                        <p class="text-text">
+                            Building responsive and high-performance websites and web applications for a seamless user experience.
+                        </p>
+                    </div>
+                    <!-- Solution 2 -->
+                    <div class="card p-6 md:p-8 rounded-xl shadow-lg">
+                        <div class="text-accent text-3xl mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18.25L12 5m-7 10h14m-12 5h10m-8-12h6"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-light mb-2">Mobile Apps</h3>
+                        <p class="text-text">
+                            Developing native and cross-platform mobile applications for iOS and Android, focusing on user-centric design.
+                        </p>
+                    </div>
+                    <!-- Solution 3 -->
+                    <div class="card p-6 md:p-8 rounded-xl shadow-lg">
+                        <div class="text-accent text-3xl mb-4">
+                            <svg class="w-12 h-12 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.25L12 18.75m-6-6h12"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-light mb-2">Cloud Services</h3>
+                        <p class="text-text">
+                            Secure and scalable cloud infrastructure and services to power your applications and data.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Business-Wide Automations Section -->
+        <section id="automations" class="py-16 md:py-24 px-4 bg-primary">
+            <div class="container mx-auto">
+                <div class="bg-secondary p-8 rounded-2xl shadow-xl flex flex-col lg:flex-row items-center space-y-8 lg:space-y-0 lg:space-x-12">
+                    <div class="lg:w-1/2">
+                        <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">Business-Wide Automations</h2>
+                        <p class="text-lg text-text">
+                            Inspired by India's efficiency traditions, our team will pinpoint and streamline SOPs across your entire business. Creating a hands-off environment and saving you hours*. Allowing you to do what you do best and grow.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-8">
+                            <!-- Automation cards with Indian touch -->
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16h6M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light font-semibold">AI Chatbot</span>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8m-9 9v2"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Email Marketing</span>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 14v3m4-3v3m4-3v3M3 21h18M3 10h18M3 7l9-4 9 4M4 10h16v11H4V10z"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Custom CRM</span>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 1.343-3 3v2h6v-2c0-1.657-1.343-3-3-3zM21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14c1.105 0 2 .895 2 2v3h-4v-3c0-1.105.895-2 2-2z"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Finance</span>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Data Analysis</span>
+                            </div>
+                            <div class="flex items-center space-x-4 p-4 rounded-lg bg-gray-800 border border-gray-700">
+                                <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2m-2 4h-4m2-4v8m-4 0h4"></path>
+                                </svg>
+                                <span class="text-light font-semibold">Task Management</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2">
+                        <img src="https://placehold.co/600x400/2d3748/a0aec0?text=Dashboard+Image" alt="Dashboard showing business data and analytics" class="rounded-xl shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Us Section -->
+        <section id="about" class="py-16 md:py-24 px-4 bg-primary">
+            <div class="container mx-auto flex flex-col lg:flex-row items-center space-y-8 lg:space-y-0 lg:space-x-12">
+                <div class="lg:w-1/2">
+                    <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">About Us</h2>
+                    <p class="text-lg text-text">
+                        Neogentive draws inspiration from India's rich heritage of innovation and craftsmanship. We are a team of passionate innovators dedicated to creating digital experiences that drive growth and solve complex challenges. We believe in a collaborative approach, working closely with our clients to turn their vision into reality. Our expertise spans across various industries, enabling us to deliver bespoke solutions that meet unique business needs.
+                    </p>
+                </div>
+                <div class="lg:w-1/2">
+                    <img src="https://placehold.co/600x400/2d3748/a0aec0?text=Innovation+Image" alt="Innovation and growth" class="rounded-xl shadow-lg w-full">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24 px-4">
+            <div class="container mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-light mb-4">Get in Touch</h2>
+                <p class="text-lg text-text max-w-2xl mx-auto">
+                    Ready to start your next project? Contact us today to discuss your ideas and discover how we can help you grow with the spirit of innovation that defines India.
+                </p>
+                <form class="mt-8 max-w-xl mx-auto space-y-4">
+                    <input type="text" placeholder="Your Name" class="w-full bg-secondary text-light p-4 rounded-lg border border-gray-700 focus:ring-2 focus:ring-accent focus:border-accent">
+                    <input type="email" placeholder="Your Email" class="w-full bg-secondary text-light p-4 rounded-lg border border-gray-700 focus:ring-2 focus:ring-accent focus:border-accent">
+                    <textarea placeholder="Your Message" rows="5" class="w-full bg-secondary text-light p-4 rounded-lg border border-gray-700 focus:ring-2 focus:ring-accent focus:border-accent"></textarea>
+                    <button type="submit" class="w-full bg-accent text-primary font-semibold py-4 rounded-lg shadow-lg hover:bg-opacity-90 transition-colors">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-primary py-8 px-4 text-center">
+        <div class="container mx-auto text-text">
+            <p>&copy; 2024 Neogentive. All rights reserved. 🇮🇳 Proudly inspired by India</p>
+        </div>
+    </footer>
+
+    <script>
+        // Duplicate logos for seamless animation
+        document.addEventListener('DOMContentLoaded', () => {
+            const logoStrips = document.querySelectorAll('.logo-strip');
+            logoStrips.forEach(strip => {
+                const originalContent = strip.innerHTML;
+                strip.innerHTML += originalContent;
+            });
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Typing animation with Indian-inspired text
+        const textElement = document.getElementById('typing-text');
+        const words = ["system for digital India", "system for innovation,"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentWord = words[wordIndex];
+            if (isDeleting) {
+                textElement.textContent = currentWord.substring(0, charIndex--);
+            } else {
+                textElement.textContent = currentWord.substring(0, charIndex++);
+            }
+
+            let typingSpeed = isDeleting ? 75 : 150;
+
+            if (!isDeleting && charIndex === currentWord.length + 1) {
+                typingSpeed = 1500;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                typingSpeed = 500;
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+
+        // Enhanced glassy nav effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glassy-nav');
+            } else {
+                navbar.classList.remove('glassy-nav');
+            }
+        });
+
+        // Start typing animation
+        window.onload = function() {
+            type();
+        };
+    </script>
+</body>
+</html>
